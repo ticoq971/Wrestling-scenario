@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wrestling Manager - Créateur de Scénarios</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- ÉCRAN D'ACCUEIL - Choix du type de scénario -->
+    <div id="home-screen" class="screen active">
+        <div class="home-container">
+            <header class="home-header">
+                <h1><i class="fas fa-ring"></i> WRESTLING MANAGER</h1>
+                <p>Créateur de Scénarios Interactif</p>
+                <button class="roster-access-btn" id="goToRoster">
+                    <i class="fas fa-users"></i> MON ROSTER
+                </button>
+            </header>
+            
+            <div class="scenario-choice">
+                <h2>Quel type de scénario voulez-vous créer ?</h2>
+                
+                <div class="scenario-cards">
+                    <div class="scenario-card" id="chooseMatch">
+                        <div class="scenario-card-icon">
+                            <i class="fas fa-fist-raised"></i>
+                        </div>
+                        <h3>MATCH</h3>
+                        <p>Créez un combat avec des actions physiques, des prises, des finishers et déterminez un vainqueur.</p>
+                        <ul class="scenario-features">
+                            <li><i class="fas fa-check"></i> Combats 1v1, Tag Team, Battle Royal...</li>
+                            <li><i class="fas fa-check"></i> 60+ actions de combat</li>
+                            <li><i class="fas fa-check"></i> Système de tombé et soumission</li>
+                            <li><i class="fas fa-check"></i> Stipulations (No DQ, Cage...)</li>
+                        </ul>
+                        <button class="scenario-card-btn match-btn">
+                            <i class="fas fa-play"></i> Créer un Match
+                        </button>
+                    </div>
+                    
+                    <div class="scenario-card" id="choosePromo">
+                        <div class="scenario-card-icon promo-icon">
+                            <i class="fas fa-microphone"></i>
+                        </div>
+                        <h3>PROMO / SEGMENT</h3>
+                        <p>Créez des confrontations verbales, interviews, discours et moments dramatiques.</p>
+                        <ul class="scenario-features">
+                            <li><i class="fas fa-check"></i> Promos solo ou confrontations</li>
+                            <li><i class="fas fa-check"></i> Dialogues interactifs</li>
+                            <li><i class="fas fa-check"></i> Trahisons et retournements</li>
+                            <li><i class="fas fa-check"></i> Interventions et attaques</li>
+                        </ul>
+                        <button class="scenario-card-btn promo-btn">
+                            <i class="fas fa-microphone"></i> Créer une Promo
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ÉCRAN ROSTER -->
+    <div id="roster-screen" class="screen">
+        <div class="roster-container">
+            <header class="roster-header">
+                <button class="back-home-btn" id="backToHomeFromRoster"><i class="fas fa-arrow-left"></i> Accueil</button>
+                <h1><i class="fas fa-users"></i> MON ROSTER</h1>
+                <p>Gérez votre collection de catcheurs personnalisés</p>
+                <button class="add-wrestler-roster-btn" id="addNewWrestlerRoster">
+                    <i class="fas fa-plus"></i> Nouveau Catcheur
+                </button>
+            </header>
+
+            <div class="roster-stats">
+                <div class="roster-stat-card">
+                    <i class="fas fa-users"></i>
+                    <div>
+                        <h3 id="rosterCount">0</h3>
+                        <p>Catcheurs</p>
+                    </div>
+                </div>
+                <div class="roster-stat-card">
+                    <i class="fas fa-user-check"></i>
+                    <div>
+                        <h3 id="rosterFaces">0</h3>
+                        <p>Faces</p>
+                    </div>
+                </div>
+                <div class="roster-stat-card">
+                    <i class="fas fa-user-slash"></i>
+                    <div>
+                        <h3 id="rosterHeels">0</h3>
+                        <p>Heels</p>
+                    </div>
+                </div>
+                <div class="roster-stat-card">
+                    <i class="fas fa-user-minus"></i>
+                    <div>
+                        <h3 id="rosterTweeners">0</h3>
+                        <p>Tweeners</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="roster-filters">
+                <button class="filter-btn active" data-filter="all"><i class="fas fa-users"></i> Tous</button>
+                <button class="filter-btn" data-filter="face"><i class="fas fa-user-check"></i> Faces</button>
+                <button class="filter-btn" data-filter="heel"><i class="fas fa-user-slash"></i> Heels</button>
+                <button class="filter-btn" data-filter="tweener"><i class="fas fa-user-minus"></i> Tweeners</button>
+            </div>
+
+            <div class="roster-search">
+                <i class="fas fa-search"></i>
+                <input type="text" id="rosterSearch" placeholder="Rechercher un catcheur...">
+            </div>
+
+            <div class="roster-grid" id="rosterGrid">
+                <!-- Les cartes de catcheurs seront insérées ici -->
+                <div class="roster-empty" id="rosterEmpty">
+                    <i class="fas fa-users-slash"></i>
+                    <h3>Aucun catcheur dans votre roster</h3>
+                    <p>Cliquez sur "Nouveau Catcheur" pour ajouter votre premier catcheur !</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Écran de configuration du match -->
+    <div id="setup-screen" class="screen">
+        <div class="setup-container">
+            <header class="setup-header">
+                <button class="back-home-btn" id="backToHomeFromSetup"><i class="fas fa-arrow-left"></i> Accueil</button>
+                <h1><i class="fas fa-fist-raised"></i> CONFIGURATION DU MATCH</h1>
+                <p>Configurez votre match et créez votre scénario de combat</p>
+            </header>
+
+            <section class="setup-section">
+                <h2><i class="fas fa-users"></i> Type de Match</h2>
+                <div class="match-types">
+                    <button class="match-type-btn active" data-type="1v1"><span class="type-icon">1v1</span><span class="type-name">Singles</span></button>
+                    <button class="match-type-btn" data-type="2v2"><span class="type-icon">2v2</span><span class="type-name">Tag Team</span></button>
+                    <button class="match-type-btn" data-type="3v3"><span class="type-icon">3v3</span><span class="type-name">6-Man Tag</span></button>
+                    <button class="match-type-btn" data-type="triple"><span class="type-icon"><i class="fas fa-triangle-exclamation"></i></span><span class="type-name">Triple Threat</span></button>
+                    <button class="match-type-btn" data-type="fatal4"><span class="type-icon">4</span><span class="type-name">Fatal 4-Way</span></button>
+                    <button class="match-type-btn" data-type="royale"><span class="type-icon"><i class="fas fa-crown"></i></span><span class="type-name">Battle Royal</span></button>
+                    <button class="match-type-btn" data-type="handicap21"><span class="type-icon">2v1</span><span class="type-name">Handicap</span></button>
+                    <button class="match-type-btn" data-type="custom"><span class="type-icon"><i class="fas fa-cog"></i></span><span class="type-name">Personnalisé</span></button>
+                </div>
+                <div class="custom-options" id="customOptions" style="display: none;">
+                    <div class="custom-row">
+                        <label>Équipe Rouge:</label>
+                        <input type="number" id="redTeamCount" min="1" max="10" value="1">
+                        <label>Équipe Bleue:</label>
+                        <input type="number" id="blueTeamCount" min="1" max="10" value="1">
+                    </div>
+                </div>
+            </section>
+
+            <section class="setup-section">
+                <h2><i class="fas fa-user-plus"></i> Catcheurs</h2>
+                <div class="teams-container" id="teamsContainer">
+                    <div class="team-setup team-red" data-team="red">
+                        <h3><span class="team-color red"></span> Équipe Rouge</h3>
+                        <div class="wrestlers-list" id="redTeam"></div>
+                    </div>
+                    <div class="team-setup team-blue" data-team="blue">
+                        <h3><span class="team-color blue"></span> Équipe Bleue</h3>
+                        <div class="wrestlers-list" id="blueTeam"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="setup-section">
+                <h2><i class="fas fa-sliders-h"></i> Options du Match</h2>
+                <div class="match-options">
+                    <label class="option-item"><input type="checkbox" id="optNoDQ"><span class="checkmark"></span><span>No Disqualification</span></label>
+                    <label class="option-item"><input type="checkbox" id="optCage"><span class="checkmark"></span><span>Steel Cage</span></label>
+                    <label class="option-item"><input type="checkbox" id="optLadder"><span class="checkmark"></span><span>Ladder Match</span></label>
+                    <label class="option-item"><input type="checkbox" id="optTables"><span class="checkmark"></span><span>Tables Match</span></label>
+                    <label class="option-item"><input type="checkbox" id="optIronman"><span class="checkmark"></span><span>Iron Man</span></label>
+                    <label class="option-item"><input type="checkbox" id="optLastMan"><span class="checkmark"></span><span>Last Man Standing</span></label>
+                </div>
+            </section>
+
+            <button class="start-match-btn" id="startMatchBtn">
+                <i class="fas fa-play"></i> LANCER LE MATCH
+            </button>
+        </div>
+    </div>
+
+    <!-- Écran du combat -->
+    <div id="match-screen" class="screen">
+        <div class="arena-background">
+            <img src="https://www.genspark.ai/api/files/s/QUTkwVTQ?cache_control=3600" alt="Wrestling Arena" class="bg-image">
+            <div class="arena-overlay"></div>
+            <div class="light-effects">
+                <div class="spotlight spotlight-1"></div>
+                <div class="spotlight spotlight-2"></div>
+                <div class="spotlight spotlight-3"></div>
+            </div>
+            <div class="particles" id="particles"></div>
+        </div>
+
+        <header class="match-header">
+            <button class="back-btn" id="backToSetup"><i class="fas fa-arrow-left"></i> Config</button>
+            <div class="match-info-header">
+                <span class="match-type-display" id="matchTypeDisplay">SINGLES MATCH</span>
+                <span class="match-stipulation" id="matchStipulation"></span>
+            </div>
+            <div class="header-actions">
+                <button class="action-btn" id="toggleScenarioPanel" title="Scénario"><i class="fas fa-book"></i></button>
+            </div>
+        </header>
+
+        <main class="match-zone">
+            <div class="team-panel team-panel-red" id="teamPanelRed"></div>
+
+            <div class="ring-zone">
+                <div class="selected-wrestler" id="selectedWrestler">
+                    <div class="selected-photo">
+                        <img src="" alt="" id="selectedPhoto">
+                        <i class="fas fa-user" id="selectedPhotoPlaceholder"></i>
+                    </div>
+                    <div class="selected-info">
+                        <h2 id="selectedName">Sélectionnez un catcheur</h2>
+                        <p id="selectedTeam">Cliquez sur un catcheur pour le contrôler</p>
+                    </div>
+                </div>
+
+                <div class="contextual-suggestions" id="contextualSuggestions">
+                    <h4><i class="fas fa-lightbulb"></i> Actions suggérées</h4>
+                    <div class="suggestions-grid" id="suggestionsGrid"></div>
+                </div>
+
+                <div class="actions-panel" id="actionsPanel">
+                    <div class="actions-tabs">
+                        <button class="tab-btn active" data-tab="strikes"><i class="fas fa-fist-raised"></i> Frappes</button>
+                        <button class="tab-btn" data-tab="grapples"><i class="fas fa-hands"></i> Prises</button>
+                        <button class="tab-btn" data-tab="submissions"><i class="fas fa-lock"></i> Soumissions</button>
+                        <button class="tab-btn" data-tab="aerial"><i class="fas fa-plane-up"></i> Aériennes</button>
+                        <button class="tab-btn" data-tab="promo"><i class="fas fa-microphone"></i> Promo</button>
+                        <button class="tab-btn" data-tab="special"><i class="fas fa-star"></i> Spéciales</button>
+                        <button class="tab-btn" data-tab="other"><i class="fas fa-ellipsis-h"></i> Autres</button>
+                    </div>
+
+                    <div class="tab-content active" data-tab="strikes">
+                        <div class="actions-grid">
+                            <button class="action-card" data-action="punch" data-category="strike"><i class="fas fa-hand-rock"></i><span>Coup de poing</span></button>
+                            <button class="action-card" data-action="kick" data-category="strike"><i class="fas fa-shoe-prints"></i><span>Coup de pied</span></button>
+                            <button class="action-card" data-action="chop" data-category="strike"><i class="fas fa-hand"></i><span>Chop</span></button>
+                            <button class="action-card" data-action="elbow" data-category="strike"><i class="fas fa-angles-right"></i><span>Coup de coude</span></button>
+                            <button class="action-card" data-action="knee" data-category="strike"><i class="fas fa-caret-up"></i><span>Coup de genou</span></button>
+                            <button class="action-card" data-action="headbutt" data-category="strike"><i class="fas fa-skull"></i><span>Headbutt</span></button>
+                            <button class="action-card" data-action="clothesline" data-category="strike"><i class="fas fa-minus"></i><span>Clothesline</span></button>
+                            <button class="action-card" data-action="uppercut" data-category="strike"><i class="fas fa-arrow-up"></i><span>Uppercut</span></button>
+                            <button class="action-card" data-action="spear" data-category="strike"><i class="fas fa-arrow-right"></i><span>Spear</span></button>
+                            <button class="action-card" data-action="superkick" data-category="strike"><i class="fas fa-bolt"></i><span>Superkick</span></button>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" data-tab="grapples">
+                        <div class="actions-grid">
+                            <button class="action-card" data-action="suplex" data-category="grapple"><i class="fas fa-arrow-turn-up"></i><span>Suplex</span></button>
+                            <button class="action-card" data-action="ddt" data-category="grapple"><i class="fas fa-arrow-down"></i><span>DDT</span></button>
+                            <button class="action-card" data-action="powerbomb" data-category="grapple"><i class="fas fa-explosion"></i><span>Powerbomb</span></button>
+                            <button class="action-card" data-action="slam" data-category="grapple"><i class="fas fa-down-long"></i><span>Body Slam</span></button>
+                            <button class="action-card" data-action="backbreaker" data-category="grapple"><i class="fas fa-bone"></i><span>Backbreaker</span></button>
+                            <button class="action-card" data-action="piledriver" data-category="grapple"><i class="fas fa-arrow-down-long"></i><span>Piledriver</span></button>
+                            <button class="action-card" data-action="neckbreaker" data-category="grapple"><i class="fas fa-rotate-left"></i><span>Neckbreaker</span></button>
+                            <button class="action-card" data-action="spinebuster" data-category="grapple"><i class="fas fa-burst"></i><span>Spinebuster</span></button>
+                            <button class="action-card" data-action="chokeslam" data-category="grapple"><i class="fas fa-hand-holding"></i><span>Chokeslam</span></button>
+                            <button class="action-card" data-action="rockbottom" data-category="grapple"><i class="fas fa-turn-down"></i><span>Rock Bottom</span></button>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" data-tab="submissions">
+                        <div class="actions-grid">
+                            <button class="action-card submission-card" data-action="armbar" data-category="submission"><i class="fas fa-hand-fist"></i><span>Armbar</span></button>
+                            <button class="action-card submission-card" data-action="sleeper" data-category="submission"><i class="fas fa-moon"></i><span>Sleeper Hold</span></button>
+                            <button class="action-card submission-card" data-action="sharpshooter" data-category="submission"><i class="fas fa-crosshairs"></i><span>Sharpshooter</span></button>
+                            <button class="action-card submission-card" data-action="figure4" data-category="submission"><i class="fas fa-4"></i><span>Figure Four</span></button>
+                            <button class="action-card submission-card" data-action="crossface" data-category="submission"><i class="fas fa-x"></i><span>Crossface</span></button>
+                            <button class="action-card submission-card" data-action="anklelock" data-category="submission"><i class="fas fa-ankh"></i><span>Ankle Lock</span></button>
+                            <button class="action-card submission-card" data-action="bostonCrab" data-category="submission"><i class="fas fa-crab"></i><span>Boston Crab</span></button>
+                            <button class="action-card submission-card" data-action="chokehold" data-category="submission"><i class="fas fa-hand-holding"></i><span>Choke Hold</span></button>
+                            <button class="action-card submission-card" data-action="kimura" data-category="submission"><i class="fas fa-lock"></i><span>Kimura</span></button>
+                            <button class="action-card submission-card" data-action="triangle" data-category="submission"><i class="fas fa-triangle-exclamation"></i><span>Triangle</span></button>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" data-tab="aerial">
+                        <div class="actions-grid">
+                            <button class="action-card" data-action="dropkick" data-category="aerial"><i class="fas fa-person-falling"></i><span>Dropkick</span></button>
+                            <button class="action-card" data-action="moonsault" data-category="aerial"><i class="fas fa-moon"></i><span>Moonsault</span></button>
+                            <button class="action-card" data-action="frog-splash" data-category="aerial"><i class="fas fa-frog"></i><span>Frog Splash</span></button>
+                            <button class="action-card" data-action="elbow-drop" data-category="aerial"><i class="fas fa-arrow-trend-down"></i><span>Elbow Drop</span></button>
+                            <button class="action-card" data-action="leg-drop" data-category="aerial"><i class="fas fa-angles-down"></i><span>Leg Drop</span></button>
+                            <button class="action-card" data-action="diving-headbutt" data-category="aerial"><i class="fas fa-helmet-safety"></i><span>Diving Headbutt</span></button>
+                            <button class="action-card" data-action="crossbody" data-category="aerial"><i class="fas fa-person-rays"></i><span>Crossbody</span></button>
+                            <button class="action-card" data-action="senton" data-category="aerial"><i class="fas fa-cloud"></i><span>Senton</span></button>
+                            <button class="action-card" data-action="450splash" data-category="aerial"><i class="fas fa-rotate"></i><span>450 Splash</span></button>
+                            <button class="action-card" data-action="swanton" data-category="aerial"><i class="fas fa-dove"></i><span>Swanton Bomb</span></button>
+                        </div>
+                    </div>
+
+                    <!-- NOUVEAU: Onglet Promo -->
+                    <div class="tab-content" data-tab="promo">
+                        <div class="actions-grid">
+                            <button class="action-card promo-card" data-action="promo-challenge" data-category="promo"><i class="fas fa-bullhorn"></i><span>Défi</span></button>
+                            <button class="action-card promo-card" data-action="promo-insult" data-category="promo"><i class="fas fa-face-angry"></i><span>Insulte</span></button>
+                            <button class="action-card promo-card" data-action="promo-threat" data-category="promo"><i class="fas fa-skull-crossbones"></i><span>Menace</span></button>
+                            <button class="action-card promo-card" data-action="promo-brag" data-category="promo"><i class="fas fa-trophy"></i><span>Vantardise</span></button>
+                            <button class="action-card promo-card" data-action="promo-respect" data-category="promo"><i class="fas fa-handshake"></i><span>Respect</span></button>
+                            <button class="action-card promo-card" data-action="promo-emotional" data-category="promo"><i class="fas fa-heart"></i><span>Émotion</span></button>
+                            <button class="action-card promo-card" data-action="promo-funny" data-category="promo"><i class="fas fa-face-laugh"></i><span>Humour</span></button>
+                            <button class="action-card promo-card" data-action="promo-heel-turn" data-category="promo"><i class="fas fa-masks-theater"></i><span>Heel Turn</span></button>
+                            <button class="action-card promo-card" data-action="promo-face-turn" data-category="promo"><i class="fas fa-sun"></i><span>Face Turn</span></button>
+                            <button class="action-card promo-card" data-action="promo-catchphrase" data-category="promo"><i class="fas fa-quote-right"></i><span>Catchphrase</span></button>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" data-tab="special">
+                        <div class="actions-grid">
+                            <button class="action-card special-card" data-action="finisher" data-category="special"><i class="fas fa-bolt"></i><span>FINISHER</span></button>
+                            <button class="action-card special-card" data-action="signature" data-category="special"><i class="fas fa-signature"></i><span>Signature Move</span></button>
+                            <button class="action-card pin-card" data-action="pin" data-category="pin"><i class="fas fa-hand-point-down"></i><span>Tombé (PIN)</span></button>
+                            <button class="action-card elimination-card elimination-card-prominent" data-action="elimination" data-category="elimination"><i class="fas fa-arrow-up-from-bracket"></i><span>🚨 ÉLIMINATION<br><small>(3ème corde)</small></span></button>
+                            <button class="action-card" data-action="taunt" data-category="show"><i class="fas fa-bullhorn"></i><span>Provocation</span></button>
+                            <button class="action-card" data-action="pose" data-category="show"><i class="fas fa-person-rays"></i><span>Pose</span></button>
+                            <button class="action-card" data-action="crowd" data-category="show"><i class="fas fa-users"></i><span>Appel à la foule</span></button>
+                            <button class="action-card" data-action="celebrate" data-category="show"><i class="fas fa-champagne-glasses"></i><span>Célébration</span></button>
+                            <button class="action-card attack-card" data-action="sneak-attack" data-category="attack"><i class="fas fa-user-ninja"></i><span>Attaque surprise</span></button>
+                            <button class="action-card attack-card" data-action="interference" data-category="attack"><i class="fas fa-users-slash"></i><span>Interférence</span></button>
+                            <button class="action-card attack-card" data-action="betray" data-category="attack"><i class="fas fa-heart-crack"></i><span>Trahison</span></button>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" data-tab="other">
+                        <div class="actions-grid">
+                            <button class="action-card elimination-card elimination-card-prominent" data-action="elimination" data-category="elimination"><i class="fas fa-arrow-up-from-bracket"></i><span>🚨 ÉLIMINATION<br><small>(3ème corde)</small></span></button>
+                            <button class="action-card" data-action="irish-whip" data-category="movement"><i class="fas fa-right-long"></i><span>Irish Whip</span></button>
+                            <button class="action-card" data-action="corner" data-category="movement"><i class="fas fa-compress"></i><span>Coin du ring</span></button>
+                            <button class="action-card" data-action="top-rope" data-category="movement"><i class="fas fa-arrow-up"></i><span>Monte aux cordes</span></button>
+                            <button class="action-card" data-action="outside" data-category="movement"><i class="fas fa-arrow-right-from-bracket"></i><span>Sortie du ring</span></button>
+                            <button class="action-card" data-action="run" data-category="movement"><i class="fas fa-person-running"></i><span>Course</span></button>
+                            <button class="action-card" data-action="dodge" data-category="movement"><i class="fas fa-person-running-fast"></i><span>Esquive</span></button>
+                            <button class="action-card" data-action="reversal" data-category="counter"><i class="fas fa-rotate-left"></i><span>Reversal</span></button>
+                            <button class="action-card weapon" data-action="chair" data-category="weapon"><i class="fas fa-chair"></i><span>Chaise</span></button>
+                            <button class="action-card weapon" data-action="table" data-category="weapon"><i class="fas fa-table"></i><span>Table</span></button>
+                            <button class="action-card weapon" data-action="ladder" data-category="weapon"><i class="fas fa-stairs"></i><span>Échelle</span></button>
+                            <button class="action-card weapon" data-action="kendo" data-category="weapon"><i class="fas fa-wand-magic"></i><span>Kendo Stick</span></button>
+                            <button class="action-card weapon" data-action="sledgehammer" data-category="weapon"><i class="fas fa-hammer"></i><span>Sledgehammer</span></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="team-panel team-panel-blue" id="teamPanelBlue"></div>
+        </main>
+
+        <aside class="scenario-panel" id="scenarioPanel">
+            <div class="scenario-header">
+                <h3><i class="fas fa-book-open"></i> Scénario du Match</h3>
+                <button class="close-panel" id="closeScenario"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="scenario-content" id="scenarioContent"></div>
+            <div class="scenario-actions">
+                <button class="scenario-btn" id="undoAction"><i class="fas fa-undo"></i> Annuler</button>
+                <button class="scenario-btn" id="exportScenario"><i class="fas fa-download"></i> Exporter</button>
+                <button class="scenario-btn" id="clearScenario"><i class="fas fa-trash"></i> Effacer</button>
+            </div>
+        </aside>
+
+        <footer class="commentary-bar">
+            <div class="commentary-content" id="commentaryContent">
+                <i class="fas fa-microphone"></i>
+                <span id="commentaryText">Match prêt à commencer...</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ÉCRAN DE CONFIGURATION PROMO -->
+    <div id="promo-setup-screen" class="screen">
+        <div class="setup-container">
+            <header class="setup-header">
+                <button class="back-home-btn" id="backToHomeFromPromoSetup"><i class="fas fa-arrow-left"></i> Accueil</button>
+                <h1><i class="fas fa-microphone"></i> CONFIGURATION PROMO</h1>
+                <p>Configurez votre segment promo et les participants</p>
+            </header>
+
+            <section class="setup-section">
+                <h2><i class="fas fa-tv"></i> Type de Segment</h2>
+                <div class="segment-types">
+                    <button class="segment-type-btn active" data-segment="solo">
+                        <span class="segment-icon"><i class="fas fa-user"></i></span>
+                        <span class="segment-name">Promo Solo</span>
+                        <span class="segment-desc">Un catcheur seul au micro</span>
+                    </button>
+                    <button class="segment-type-btn" data-segment="confrontation">
+                        <span class="segment-icon"><i class="fas fa-users"></i></span>
+                        <span class="segment-name">Confrontation</span>
+                        <span class="segment-desc">Face à face tendu</span>
+                    </button>
+                    <button class="segment-type-btn" data-segment="interview">
+                        <span class="segment-icon"><i class="fas fa-microphone-lines"></i></span>
+                        <span class="segment-name">Interview</span>
+                        <span class="segment-desc">Avec un interviewer</span>
+                    </button>
+                    <button class="segment-type-btn" data-segment="contract">
+                        <span class="segment-icon"><i class="fas fa-file-signature"></i></span>
+                        <span class="segment-name">Signature</span>
+                        <span class="segment-desc">Signature de contrat</span>
+                    </button>
+                    <button class="segment-type-btn" data-segment="celebration">
+                        <span class="segment-icon"><i class="fas fa-trophy"></i></span>
+                        <span class="segment-name">Célébration</span>
+                        <span class="segment-desc">Célébration de titre</span>
+                    </button>
+                    <button class="segment-type-btn" data-segment="multi">
+                        <span class="segment-icon"><i class="fas fa-people-group"></i></span>
+                        <span class="segment-name">Multi</span>
+                        <span class="segment-desc">Plusieurs catcheurs</span>
+                    </button>
+                </div>
+            </section>
+
+            <section class="setup-section">
+                <h2><i class="fas fa-map-marker-alt"></i> Lieu du Segment</h2>
+                <div class="location-options">
+                    <label class="location-item active" data-location="ring">
+                        <input type="radio" name="location" value="ring" checked>
+                        <span class="location-icon"><i class="fas fa-ring"></i></span>
+                        <span>Sur le Ring</span>
+                    </label>
+                    <label class="location-item" data-location="backstage">
+                        <input type="radio" name="location" value="backstage">
+                        <span class="location-icon"><i class="fas fa-door-open"></i></span>
+                        <span>Backstage</span>
+                    </label>
+                    <label class="location-item" data-location="entrance">
+                        <input type="radio" name="location" value="entrance">
+                        <span class="location-icon"><i class="fas fa-road"></i></span>
+                        <span>Rampe d'entrée</span>
+                    </label>
+                    <label class="location-item" data-location="office">
+                        <input type="radio" name="location" value="office">
+                        <span class="location-icon"><i class="fas fa-briefcase"></i></span>
+                        <span>Bureau du GM</span>
+                    </label>
+                    <label class="location-item" data-location="parking">
+                        <input type="radio" name="location" value="parking">
+                        <span class="location-icon"><i class="fas fa-car"></i></span>
+                        <span>Parking</span>
+                    </label>
+                    <label class="location-item" data-location="locker">
+                        <input type="radio" name="location" value="locker">
+                        <span class="location-icon"><i class="fas fa-shirt"></i></span>
+                        <span>Vestiaire</span>
+                    </label>
+                </div>
+            </section>
+
+            <section class="setup-section">
+                <h2><i class="fas fa-user-plus"></i> Participants (<span id="promoParticipantCount">1</span>)</h2>
+                <div class="participant-controls">
+                    <button class="participant-btn" id="addPromoParticipant"><i class="fas fa-plus"></i> Ajouter</button>
+                    <button class="participant-btn" id="removePromoParticipant"><i class="fas fa-minus"></i> Retirer</button>
+                </div>
+                <div class="participants-list" id="promoParticipants"></div>
+            </section>
+
+            <button class="start-match-btn start-promo-btn" id="startPromoBtn">
+                <i class="fas fa-microphone"></i> LANCER LE SEGMENT
+            </button>
+        </div>
+    </div>
+
+    <!-- ÉCRAN DU SEGMENT PROMO -->
+    <div id="promo-screen" class="screen">
+        <div class="promo-background" id="promoBackground">
+            <div class="promo-overlay"></div>
+            <div class="promo-lights">
+                <div class="promo-spotlight"></div>
+            </div>
+        </div>
+
+        <header class="promo-header-bar">
+            <button class="back-btn" id="backToPromoSetup"><i class="fas fa-arrow-left"></i> Config</button>
+            <div class="promo-info-header">
+                <span class="promo-type-display" id="promoTypeDisplay">PROMO SOLO</span>
+                <span class="promo-location-display" id="promoLocationDisplay">Sur le Ring</span>
+            </div>
+            <div class="header-actions">
+                <button class="action-btn" id="togglePromoScenario" title="Scénario"><i class="fas fa-book"></i></button>
+            </div>
+        </header>
+
+        <main class="promo-zone">
+            <!-- Panel des participants -->
+            <div class="promo-participants-panel" id="promoParticipantsPanel"></div>
+
+            <!-- Zone centrale de dialogue -->
+            <div class="promo-center">
+                <div class="current-speaker" id="currentSpeaker">
+                    <div class="speaker-photo">
+                        <img src="" alt="" id="speakerPhoto">
+                        <i class="fas fa-user" id="speakerPhotoPlaceholder"></i>
+                    </div>
+                    <div class="speaker-info">
+                        <h2 id="speakerName">Sélectionnez un participant</h2>
+                        <p id="speakerRole">Cliquez sur un catcheur pour lui donner la parole</p>
+                    </div>
+                </div>
+
+                <!-- Actions de promo -->
+                <div class="promo-actions-panel" id="promoActionsPanel">
+                    <h3><i class="fas fa-comment-dots"></i> Actions</h3>
+                    
+                    <div class="promo-actions-grid">
+                        <!-- Dialogues -->
+                        <div class="promo-action-category">
+                            <h4><i class="fas fa-comments"></i> Dialogues</h4>
+                            <div class="promo-action-buttons">
+                                <button class="promo-action-btn" data-action="speak-challenge"><i class="fas fa-bullhorn"></i> Défi</button>
+                                <button class="promo-action-btn" data-action="speak-insult"><i class="fas fa-face-angry"></i> Insulte</button>
+                                <button class="promo-action-btn" data-action="speak-threat"><i class="fas fa-skull-crossbones"></i> Menace</button>
+                                <button class="promo-action-btn" data-action="speak-brag"><i class="fas fa-crown"></i> Vantardise</button>
+                                <button class="promo-action-btn" data-action="speak-respect"><i class="fas fa-handshake"></i> Respect</button>
+                                <button class="promo-action-btn" data-action="speak-emotional"><i class="fas fa-heart"></i> Émotion</button>
+                                <button class="promo-action-btn" data-action="speak-funny"><i class="fas fa-face-laugh"></i> Humour</button>
+                                <button class="promo-action-btn" data-action="speak-explain"><i class="fas fa-lightbulb"></i> Explication</button>
+                                <button class="promo-action-btn" data-action="speak-announce"><i class="fas fa-bullhorn"></i> Annonce</button>
+                                <button class="promo-action-btn" data-action="speak-catchphrase"><i class="fas fa-quote-right"></i> Catchphrase</button>
+                            </div>
+                        </div>
+
+                        <!-- Réactions -->
+                        <div class="promo-action-category">
+                            <h4><i class="fas fa-reply"></i> Réactions</h4>
+                            <div class="promo-action-buttons">
+                                <button class="promo-action-btn" data-action="react-agree"><i class="fas fa-thumbs-up"></i> Approuver</button>
+                                <button class="promo-action-btn" data-action="react-disagree"><i class="fas fa-thumbs-down"></i> Désapprouver</button>
+                                <button class="promo-action-btn" data-action="react-laugh"><i class="fas fa-laugh"></i> Rire</button>
+                                <button class="promo-action-btn" data-action="react-angry"><i class="fas fa-angry"></i> S'énerver</button>
+                                <button class="promo-action-btn" data-action="react-shock"><i class="fas fa-surprise"></i> Choc</button>
+                                <button class="promo-action-btn" data-action="react-silent"><i class="fas fa-volume-mute"></i> Silence</button>
+                                <button class="promo-action-btn" data-action="react-interrupt"><i class="fas fa-hand"></i> Interrompre</button>
+                                <button class="promo-action-btn" data-action="react-walkaway"><i class="fas fa-walking"></i> S'en aller</button>
+                            </div>
+                        </div>
+
+                        <!-- Actions physiques -->
+                        <div class="promo-action-category">
+                            <h4><i class="fas fa-hand-fist"></i> Actions Physiques</h4>
+                            <div class="promo-action-buttons">
+                                <button class="promo-action-btn physical" data-action="physical-push"><i class="fas fa-hand"></i> Pousser</button>
+                                <button class="promo-action-btn physical" data-action="physical-slap"><i class="fas fa-hand-paper"></i> Gifler</button>
+                                <button class="promo-action-btn physical" data-action="physical-punch"><i class="fas fa-fist-raised"></i> Frapper</button>
+                                <button class="promo-action-btn physical" data-action="physical-attack"><i class="fas fa-bolt"></i> Attaquer</button>
+                                <button class="promo-action-btn physical" data-action="physical-table"><i class="fas fa-table"></i> Casser la table</button>
+                                <button class="promo-action-btn physical" data-action="physical-throw"><i class="fas fa-arrow-right"></i> Jeter objet</button>
+                            </div>
+                        </div>
+
+                        <!-- Moments dramatiques -->
+                        <div class="promo-action-category">
+                            <h4><i class="fas fa-theater-masks"></i> Moments Dramatiques</h4>
+                            <div class="promo-action-buttons">
+                                <button class="promo-action-btn dramatic" data-action="dramatic-reveal"><i class="fas fa-mask"></i> Révélation</button>
+                                <button class="promo-action-btn dramatic" data-action="dramatic-betray"><i class="fas fa-heart-crack"></i> Trahison</button>
+                                <button class="promo-action-btn dramatic" data-action="dramatic-return"><i class="fas fa-door-open"></i> Retour surprise</button>
+                                <button class="promo-action-btn dramatic" data-action="dramatic-heelturn"><i class="fas fa-masks-theater"></i> Heel Turn</button>
+                                <button class="promo-action-btn dramatic" data-action="dramatic-faceturn"><i class="fas fa-sun"></i> Face Turn</button>
+                                <button class="promo-action-btn dramatic" data-action="dramatic-alliance"><i class="fas fa-handshake-angle"></i> Alliance</button>
+                                <button class="promo-action-btn dramatic" data-action="dramatic-challenge"><i class="fas fa-trophy"></i> Défi titre</button>
+                                <button class="promo-action-btn dramatic" data-action="dramatic-music"><i class="fas fa-music"></i> Musique d'entrée</button>
+                            </div>
+                        </div>
+
+                        <!-- Foule -->
+                        <div class="promo-action-category">
+                            <h4><i class="fas fa-users"></i> Réactions Foule</h4>
+                            <div class="promo-action-buttons">
+                                <button class="promo-action-btn crowd" data-action="crowd-cheer"><i class="fas fa-hands-clapping"></i> Ovation</button>
+                                <button class="promo-action-btn crowd" data-action="crowd-boo"><i class="fas fa-thumbs-down"></i> Huées</button>
+                                <button class="promo-action-btn crowd" data-action="crowd-chant"><i class="fas fa-bullhorn"></i> Chant</button>
+                                <button class="promo-action-btn crowd" data-action="crowd-silence"><i class="fas fa-volume-xmark"></i> Silence</button>
+                                <button class="promo-action-btn crowd" data-action="crowd-mixed"><i class="fas fa-scale-balanced"></i> Réaction mitigée</button>
+                                <button class="promo-action-btn crowd" data-action="crowd-shock"><i class="fas fa-face-surprise"></i> Stupeur</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Zone de dialogue en cours -->
+                <div class="dialogue-display" id="dialogueDisplay">
+                    <div class="dialogue-bubble" id="dialogueBubble">
+                        <p id="dialogueText">Le segment va commencer...</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Panel de scénario promo -->
+        <aside class="scenario-panel promo-scenario-panel" id="promoScenarioPanel">
+            <div class="scenario-header">
+                <h3><i class="fas fa-scroll"></i> Script du Segment</h3>
+                <button class="close-panel" id="closePromoScenario"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="scenario-content" id="promoScenarioContent"></div>
+            <div class="scenario-actions">
+                <button class="scenario-btn" id="undoPromoAction"><i class="fas fa-undo"></i> Annuler</button>
+                <button class="scenario-btn" id="exportPromoScenario"><i class="fas fa-download"></i> Exporter</button>
+                <button class="scenario-btn" id="clearPromoScenario"><i class="fas fa-trash"></i> Effacer</button>
+            </div>
+        </aside>
+
+        <footer class="commentary-bar promo-commentary">
+            <div class="commentary-content">
+                <i class="fas fa-tv"></i>
+                <span id="promoCommentaryText">Segment prêt à commencer...</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- MODAL: Dialogue personnalisé -->
+    <div class="modal-overlay" id="dialogueModal">
+        <div class="modal-content dialogue-modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-comment"></i> <span id="dialogueModalTitle">Dialogue</span></h2>
+                <button class="close-modal" id="closeDialogueModal"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="dialogue-speaker-preview">
+                    <img src="" alt="" id="dialogueSpeakerPhoto">
+                    <span id="dialogueSpeakerName">Catcheur</span>
+                </div>
+                <div class="dialogue-suggestions" id="dialogueSuggestions"></div>
+                <div class="dialogue-custom">
+                    <label>Ou écrivez votre propre texte :</label>
+                    <textarea id="customDialogueText" placeholder="Tapez le dialogue ici..."></textarea>
+                </div>
+                <div class="dialogue-target-section" id="dialogueTargetSection">
+                    <label>Cible du dialogue :</label>
+                    <div class="dialogue-targets" id="dialogueTargets"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="save-btn" id="confirmDialogue"><i class="fas fa-check"></i> Valider</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Sélection de cible -->
+    <div class="modal-overlay" id="targetModal">
+        <div class="modal-content target-modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-crosshairs"></i> Choisir la cible</h2>
+                <button class="close-modal" id="closeTargetModal"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="action-preview" id="actionPreview"><span class="action-name"></span></div>
+                <div class="targets-list" id="targetsList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Réaction après action -->
+    <div class="modal-overlay reaction-modal" id="reactionModal">
+        <div class="modal-content reaction-modal-content">
+            <div class="reaction-header">
+                <div class="reaction-wrestlers">
+                    <div class="reaction-attacker">
+                        <img src="" alt="" id="reactionAttackerPhoto">
+                        <span id="reactionAttackerName"></span>
+                    </div>
+                    <div class="reaction-vs">→</div>
+                    <div class="reaction-defender">
+                        <img src="" alt="" id="reactionDefenderPhoto">
+                        <span id="reactionDefenderName"></span>
+                    </div>
+                </div>
+                <div class="reaction-action" id="reactionAction"></div>
+            </div>
+            <div class="reaction-body">
+                <h3><i class="fas fa-question-circle"></i> Quelle est la réaction de <span id="defenderNameReaction"></span> ?</h3>
+                <div class="reaction-options" id="reactionOptions"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Promo -->
+    <div class="modal-overlay promo-modal" id="promoModal">
+        <div class="modal-content promo-modal-content">
+            <div class="promo-header">
+                <div class="promo-speaker">
+                    <img src="" alt="" id="promoSpeakerPhoto">
+                    <div class="promo-speaker-info">
+                        <h2 id="promoSpeakerName">Catcheur</h2>
+                        <span id="promoType">Promo</span>
+                    </div>
+                </div>
+            </div>
+            <div class="promo-body">
+                <div class="promo-text-container">
+                    <i class="fas fa-quote-left"></i>
+                    <p class="promo-text" id="promoText"></p>
+                    <i class="fas fa-quote-right"></i>
+                </div>
+                <div class="promo-target-section" id="promoTargetSection">
+                    <h4>Cible de la promo :</h4>
+                    <div class="promo-target" id="promoTarget"></div>
+                </div>
+            </div>
+            <div class="promo-reactions">
+                <h3><i class="fas fa-comments"></i> Réaction ?</h3>
+                <div class="promo-reaction-options" id="promoReactionOptions"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Réaction à la Promo -->
+    <div class="modal-overlay promo-response-modal" id="promoResponseModal">
+        <div class="modal-content promo-response-modal-content">
+            <div class="promo-response-header">
+                <h2><i class="fas fa-reply"></i> Réponse de <span id="responderName"></span></h2>
+            </div>
+            <div class="promo-response-body">
+                <div class="response-options" id="responseOptions"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Taunt/Showmanship -->
+    <div class="modal-overlay taunt-modal" id="tauntModal">
+        <div class="modal-content taunt-modal-content">
+            <div class="taunt-header">
+                <div class="taunt-performer">
+                    <img src="" alt="" id="tauntPerformerPhoto">
+                    <h2 id="tauntPerformerName">Catcheur</h2>
+                </div>
+                <div class="taunt-action" id="tauntAction">Provocation</div>
+            </div>
+            <div class="taunt-body">
+                <div class="taunt-animation">
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="taunt-description" id="tauntDescription"></p>
+            </div>
+            <div class="taunt-reactions">
+                <h3>Réaction de la foule et des adversaires ?</h3>
+                <div class="taunt-reaction-options" id="tauntReactionOptions"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Attaque Surprise -->
+    <div class="modal-overlay attack-modal" id="attackModal">
+        <div class="modal-content attack-modal-content">
+            <div class="attack-header">
+                <i class="fas fa-exclamation-triangle"></i>
+                <h2 id="attackTitle">ATTAQUE SURPRISE !</h2>
+            </div>
+            <div class="attack-body">
+                <div class="attack-wrestlers">
+                    <div class="attacker-info">
+                        <img src="" alt="" id="attackerPhoto">
+                        <span id="attackerName"></span>
+                    </div>
+                    <div class="attack-arrow"><i class="fas fa-arrow-right"></i></div>
+                    <div class="victim-info">
+                        <img src="" alt="" id="victimPhoto">
+                        <span id="victimName"></span>
+                    </div>
+                </div>
+                <p class="attack-description" id="attackDescription"></p>
+            </div>
+            <div class="attack-reactions">
+                <h3>Conséquence ?</h3>
+                <div class="attack-reaction-options" id="attackReactionOptions"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Comptage PIN -->
+    <div class="modal-overlay pin-modal" id="pinModal">
+        <div class="modal-content pin-modal-content">
+            <div class="pin-header">
+                <h2><i class="fas fa-hand-point-down"></i> TOMBÉ !</h2>
+                <div class="pin-wrestlers"><span id="pinnerName">Catcheur</span> tente le tombé sur <span id="pinnedName">Adversaire</span></div>
+            </div>
+            <div class="pin-count" id="pinCount">
+                <div class="count-number" id="countNumber">1</div>
+                <div class="count-dots">
+                    <span class="count-dot active" data-count="1"></span>
+                    <span class="count-dot" data-count="2"></span>
+                    <span class="count-dot" data-count="3"></span>
+                </div>
+            </div>
+            <div class="pin-actions">
+                <button class="pin-btn kickout-btn" id="kickoutBtn"><i class="fas fa-arrow-up"></i><span>KICKOUT !</span><small>Le défenseur se relève</small></button>
+                <button class="pin-btn count-btn" id="continueCountBtn"><i class="fas fa-hand-point-down"></i><span>Continuer</span><small>1... 2... 3...</small></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Soumission -->
+    <div class="modal-overlay submission-modal" id="submissionModal">
+        <div class="modal-content submission-modal-content">
+            <div class="submission-header">
+                <h2><i class="fas fa-lock"></i> SOUMISSION !</h2>
+                <div class="submission-wrestlers"><span id="submitterName">Catcheur</span> applique <span id="submissionMove">la prise</span> sur <span id="submittedName">Adversaire</span></div>
+            </div>
+            <div class="submission-visual">
+                <div class="pain-meter"><div class="pain-label">Douleur</div><div class="pain-bar"><div class="pain-fill" id="painFill"></div></div></div>
+            </div>
+            <div class="submission-question"><h3><span id="submittedNameQuestion"></span> va-t-il abandonner ?</h3></div>
+            <div class="submission-actions">
+                <button class="submission-btn resist-btn" id="resistBtn"><i class="fas fa-fist-raised"></i><span>RÉSISTER !</span><small>Continue à se battre</small></button>
+                <button class="submission-btn tapout-btn" id="tapoutBtn"><i class="fas fa-hand-paper"></i><span>TAP OUT !</span><small>Abandonne le match</small></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Victoire -->
+    <div class="modal-overlay victory-modal" id="victoryModal">
+        <div class="modal-content victory-modal-content">
+            <div class="victory-confetti" id="victoryConfetti"></div>
+            <div class="victory-content">
+                <div class="victory-title"><i class="fas fa-trophy"></i><h1>VICTOIRE !</h1></div>
+                <div class="winner-showcase">
+                    <div class="winner-photo-container"><img src="" alt="" id="winnerPhoto"><div class="winner-glow"></div></div>
+                    <h2 id="winnerName">Nom du Vainqueur</h2>
+                    <p id="winnerTeam">Équipe</p>
+                </div>
+                <div class="victory-method" id="victoryMethod"><span>Par tombé (Pinfall)</span></div>
+                <div class="victory-actions">
+                    <button class="victory-btn" id="continueMatchBtn"><i class="fas fa-redo"></i> Continuer le scénario</button>
+                    <button class="victory-btn primary" id="newMatchBtn"><i class="fas fa-plus"></i> Nouveau match</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Move spécial -->
+    <div class="special-move-overlay" id="specialMoveOverlay">
+        <div class="special-move-content">
+            <div class="move-wrestler" id="moveWrestler"></div>
+            <div class="move-name" id="moveName">FINISHER!</div>
+            <div class="move-animation">
+                <div class="explosion-ring"></div>
+                <div class="explosion-ring delay-1"></div>
+                <div class="explosion-ring delay-2"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Élimination Battle Royal -->
+    <div class="modal-overlay elimination-modal" id="eliminationModal">
+        <div class="modal-content elimination-modal-content">
+            <div class="elimination-header">
+                <i class="fas fa-arrow-up-from-bracket"></i>
+                <h2>ÉLIMINATION !</h2>
+                <p>Par-dessus la 3ème corde</p>
+            </div>
+            <div class="elimination-confrontation">
+                <div class="elimination-attacker">
+                    <div class="elim-photo" id="elimAttackerPhoto"></div>
+                    <span id="elimAttackerName">Attaquant</span>
+                    <span class="elim-action">tente d'éliminer</span>
+                </div>
+                <div class="elimination-arrow">
+                    <i class="fas fa-arrow-right"></i>
+                    <i class="fas fa-arrow-up-from-bracket"></i>
+                </div>
+                <div class="elimination-defender">
+                    <div class="elim-photo" id="elimDefenderPhoto"></div>
+                    <span id="elimDefenderName">Défenseur</span>
+                    <span class="elim-health" id="elimDefenderHealth">❤️ 100%</span>
+                </div>
+            </div>
+            <div class="elimination-question">
+                <h3><i class="fas fa-question-circle"></i> <span id="elimTargetName">Le défenseur</span> résiste-t-il ?</h3>
+            </div>
+            <div class="elimination-options" id="eliminationOptions">
+                <button class="elim-option eliminated" data-result="eliminated">
+                    <i class="fas fa-person-falling"></i>
+                    <div class="elim-option-text">
+                        <span>ÉLIMINÉ !</span>
+                        <small>Passe par-dessus la 3ème corde et touche le sol</small>
+                    </div>
+                </button>
+                <button class="elim-option skin-the-cat" data-result="skin-the-cat">
+                    <i class="fas fa-person-arrow-up-from-line"></i>
+                    <div class="elim-option-text">
+                        <span>Skin the Cat !</span>
+                        <small>Se rattrape aux cordes et remonte sur le ring</small>
+                    </div>
+                </button>
+                <button class="elim-option hangs-on" data-result="hangs-on">
+                    <i class="fas fa-hand-fist"></i>
+                    <div class="elim-option-text">
+                        <span>Se retient !</span>
+                        <small>S'agrippe aux cordes et reste sur le tablier</small>
+                    </div>
+                </button>
+                <button class="elim-option lands-apron" data-result="lands-apron">
+                    <i class="fas fa-shoe-prints"></i>
+                    <div class="elim-option-text">
+                        <span>Atterrit sur le tablier !</span>
+                        <small>Les pieds ne touchent pas le sol - survit !</small>
+                    </div>
+                </button>
+                <button class="elim-option reversal" data-result="reversal">
+                    <i class="fas fa-rotate-left"></i>
+                    <div class="elim-option-text">
+                        <span>RETOURNEMENT !</span>
+                        <small>Contre et tente d'éliminer l'attaquant à la place !</small>
+                    </div>
+                </button>
+                <button class="elim-option both-out" data-result="both-out">
+                    <i class="fas fa-people-arrows"></i>
+                    <div class="elim-option-text">
+                        <span>Les deux tombent !</span>
+                        <small>Chutent tous les deux par-dessus les cordes</small>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Édition catcheur -->
+    <div class="modal-overlay" id="wrestlerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-user-edit"></i> Éditer le Catcheur</h2>
+                <button class="import-roster-btn" id="importFromRoster"><i class="fas fa-download"></i> Importer du Roster</button>
+                <button class="close-modal" id="closeWrestlerModal"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="photo-upload">
+                    <div class="photo-preview" id="photoPreview"><i class="fas fa-camera"></i><span>Cliquez pour ajouter une photo</span></div>
+                    <input type="file" id="photoInput" accept="image/*" hidden>
+                    <input type="text" id="photoUrl" placeholder="Ou collez une URL d'image...">
+                </div>
+                <div class="form-group"><label><i class="fas fa-user"></i> Nom du ring</label><input type="text" id="wrestlerName" placeholder="Ex: John Cena"></div>
+                <div class="form-group"><label><i class="fas fa-tag"></i> Surnom / Titre</label><input type="text" id="wrestlerNickname" placeholder="Ex: The Champ"></div>
+                <div class="form-group"><label><i class="fas fa-mask"></i> Type</label><select id="wrestlerType"><option value="face">Face (Gentil)</option><option value="heel">Heel (Méchant)</option><option value="tweener">Tweener (Neutre)</option></select></div>
+                <div class="form-group"><label><i class="fas fa-star"></i> Nom du Finisher</label><input type="text" id="wrestlerFinisher" placeholder="Ex: Attitude Adjustment"></div>
+                <div class="form-group"><label><i class="fas fa-quote-right"></i> Catchphrase</label><input type="text" id="wrestlerCatchphrase" placeholder="Ex: You can't see me!"></div>
+                <div class="stats-editor">
+                    <h4>Statistiques</h4>
+                    <div class="stat-slider"><label>Force <span id="strValue">75</span></label><input type="range" id="statStrength" min="1" max="100" value="75"></div>
+                    <div class="stat-slider"><label>Vitesse <span id="spdValue">75</span></label><input type="range" id="statSpeed" min="1" max="100" value="75"></div>
+                    <div class="stat-slider"><label>Technique <span id="tecValue">75</span></label><input type="range" id="statTechnique" min="1" max="100" value="75"></div>
+                    <div class="stat-slider"><label>Charisme <span id="chaValue">75</span></label><input type="range" id="statCharisma" min="1" max="100" value="75"></div>
+                </div>
+            </div>
+            <div class="modal-footer"><button class="save-btn" id="saveWrestler"><i class="fas fa-save"></i> Sauvegarder</button></div>
+        </div>
+    </div>
+
+    <!-- MODAL: Catcheur Roster -->
+    <div class="modal-overlay" id="rosterWrestlerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-user-plus"></i> <span id="rosterModalTitle">Nouveau Catcheur</span></h2>
+                <button class="close-modal" id="closeRosterWrestlerModal"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="wrestler-form">
+                    <div class="photo-upload-section">
+                        <div class="photo-preview" id="rosterPhotoPreview">
+                            <i class="fas fa-camera"></i>
+                            <span>Cliquez pour ajouter une photo</span>
+                        </div>
+                        <input type="file" id="rosterPhotoInput" accept="image/*" style="display:none">
+                        <div class="photo-url-input">
+                            <input type="text" id="rosterPhotoUrl" placeholder="Ou collez une URL d'image...">
+                            <button id="rosterLoadPhotoUrl"><i class="fas fa-link"></i></button>
+                        </div>
+                    </div>
+                    <div class="form-group"><label><i class="fas fa-user"></i> Nom du Ring</label><input type="text" id="rosterWrestlerName" placeholder="Ex: The Rock"></div>
+                    <div class="form-group"><label><i class="fas fa-tag"></i> Surnom / Titre</label><input type="text" id="rosterWrestlerNickname" placeholder="Ex: The People's Champion"></div>
+                    <div class="form-group"><label><i class="fas fa-mask"></i> Type</label><select id="rosterWrestlerType"><option value="face">Face (Gentil)</option><option value="heel">Heel (Méchant)</option><option value="tweener">Tweener (Neutre)</option></select></div>
+                    <div class="form-group"><label><i class="fas fa-star"></i> Nom du Finisher</label><input type="text" id="rosterWrestlerFinisher" placeholder="Ex: Rock Bottom"></div>
+                    <div class="form-group"><label><i class="fas fa-quote-right"></i> Catchphrase</label><input type="text" id="rosterWrestlerCatchphrase" placeholder="Ex: If you smell what The Rock is cooking!"></div>
+                    <div class="stats-editor">
+                        <h4>Statistiques</h4>
+                        <div class="stat-slider"><label>Force <span id="rosterStrValue">75</span></label><input type="range" id="rosterStatStrength" min="1" max="100" value="75"></div>
+                        <div class="stat-slider"><label>Vitesse <span id="rosterSpdValue">75</span></label><input type="range" id="rosterStatSpeed" min="1" max="100" value="75"></div>
+                        <div class="stat-slider"><label>Technique <span id="rosterTecValue">75</span></label><input type="range" id="rosterStatTechnique" min="1" max="100" value="75"></div>
+                        <div class="stat-slider"><label>Charisme <span id="rosterChaValue">75</span></label><input type="range" id="rosterStatCharisma" min="1" max="100" value="75"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="save-btn" id="saveRosterWrestler"><i class="fas fa-save"></i> Sauvegarder dans le Roster</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Sélection Roster pour Import -->
+    <div class="modal-overlay" id="rosterSelectModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-users"></i> Sélectionner un Catcheur du Roster</h2>
+                <button class="close-modal" id="closeRosterSelect"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="roster-select-search">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="rosterSelectSearch" placeholder="Rechercher...">
+                </div>
+                <div class="roster-select-list" id="rosterSelectList">
+                    <!-- Les catcheurs seront insérés ici -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/promo.js"></script>
+    <script src="js/roster.js"></script>
+    <script src="js/roster-import.js"></script>
+</body>
+</html>
